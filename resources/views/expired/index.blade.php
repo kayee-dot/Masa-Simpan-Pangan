@@ -15,57 +15,67 @@
         }
 
         body {
-            background: #f2f7f5;
-            color: #263b36;
-        }
+    background: #E6F1FA;
+    color: #244761;
+}
 
         .sidebar {
-            width: 240px;
-            height: 100vh;
-            position: fixed;
-            background: #dcebdc;
-            padding: 28px 20px;
-        }
+    width: 240px;
+    height: 100vh;
+    position: fixed;
+    background: #E6F1FA;
+    padding: 28px 20px;
+    border-right: 1px solid #d5e4ef;
+}
 
         .brand {
-            font-size: 21px;
-            font-weight: bold;
-            color: #315d50;
-            margin-bottom: 40px;
-        }
+    font-size: 21px;
+    font-weight: bold;
+    color: #244761;
+    margin-bottom: 40px;
+}
 
         .menu {
-            display: block;
-            padding: 13px 15px;
-            margin-bottom: 9px;
-            text-decoration: none;
-            color: #47665e;
-            border-radius: 10px;
-        }
-
+    display: block;
+    padding: 13px 15px;
+    margin-bottom: 9px;
+    text-decoration: none;
+    color: #244761;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+       .menu:hover {
+    background: #d4e5f3;
+    color: #244761;
+}
         .menu.active {
-            background: #8eb8ad;
-            color: white;
-            font-weight: bold;
-        }
+    background: #5798D7;
+    color: white;
+    font-weight: bold;
+}
 
         .main {
-            margin-left: 240px;
-            padding: 35px;
-        }
+    margin-left: 240px;
+    padding: 35px;
+    min-height: 100vh;
+    background: #E6F1FA;
+}
 
         .header {
             margin-bottom: 30px;
         }
 
         .header h1 {
-            font-size: 27px;
-            margin-bottom: 8px;
-        }
+    font-size: 27px;
+    margin-bottom: 8px;
+    color: #244761;
+    font-weight: 700;
+}
 
         .header p {
-            color: #71837d;
-        }
+    color: #60788B;
+    font-size: 15px;
+}
 
         .cards {
             display: grid;
@@ -75,43 +85,48 @@
         }
 
         .card {
-            background: white;
-            padding: 23px;
-            border-radius: 14px;
-            box-shadow: 0 3px 12px #00000008;
-        }
-
+    background: white;
+    padding: 23px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(36, 71, 97, 0.08);
+    border: 1px solid #edf3f8;
+}
         .card p {
-            color: #778781;
-            font-size: 14px;
-            margin-bottom: 13px;
-        }
+    color: #60788B;
+    font-size: 14px;
+    margin-bottom: 13px;
+}
 
         .card h2 {
-            font-size: 28px;
-        }
-
+    font-size: 28px;
+    color: #244761;
+    font-weight: 700;
+}
         .blue {
-            border-left: 5px solid #78a9d5;
-        }
+    border-left: 5px solid #5798D7;
+}
 
         .green {
-            border-left: 5px solid #8dbb9d;
-        }
+    border-left: 5px solid #8DBB9D;
+}
+
 
         .yellow {
-            border-left: 5px solid #e5c778;
-        }
+    border-left: 5px solid #D9B65D;
+}
+
 
         .red {
-            border-left: 5px solid #d98c8c;
-        }
+    border-left: 5px solid #D77B7B;
+}
 
         .panel {
-            background: white;
-            padding: 25px;
-            border-radius: 14px;
-        }
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(36, 71, 97, 0.06);
+    border: 1px solid #edf3f8;
+}
 
         table {
             width: 100%;
@@ -122,15 +137,15 @@
         th, td {
             padding: 15px 12px;
             text-align: left;
-            border-bottom: 1px solid #edf0ee;
+            border-bottom: 1px solid #e5edf4;
             font-size: 14px;
         }
 
         th {
-            color: #6d8179;
-            background: #f6f9f7;
-        }
-
+    color: #244761;
+    background: #E6F1FA;
+    font-weight: 600;
+}
         .status {
             padding: 6px 11px;
             border-radius: 20px;
@@ -154,33 +169,43 @@
         }
 
         .btn-detail {
-            background: #6eaa91;
-            color: white;
-            padding: 7px 12px;
-            border-radius: 6px;
+    background: #5798D7;
+    color: white;
+    padding: 8px 13px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 600;
+    transition: 0.2s;
+}
+        .btn-detail:hover {
+    background: #397DBB;
+    color: white;
+}
+
+        .btn-edit {
+            background: #B9C255;
+            color: #244761;
+            padding: 8px 13px;
+            border-radius: 8px;
             text-decoration: none;
+            font-weight: 600;
             display: inline-block;
         }
 
-        .btn-detail:hover {
-            background: #548b73;
-        }
-
-        .btn-edit {
-            background: #78a9d5;
-            color: white;
-            padding: 7px 12px;
-            border-radius: 6px;
-            text-decoration: none;
-        }
-
         .btn-hapus {
-            background: #d98c8c;
+            background: #D77B7B;
             color: white;
-            padding: 7px 12px;
+            padding: 8px 13px;
             border: none;
-            border-radius: 6px;
+            border-radius: 8px;
             cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-hapus: hover {
+            background: #BD6262;
         }
 
         .btn-hapus:disabled {
@@ -205,21 +230,34 @@
         }
 
         .btn-cari {
-            background: #78a9d5;
-            color: white;
-            padding: 11px 20px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-        }
+    background: #5798D7;
+    color: white;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+        .btn-cari:hover {
+    background: #397DBB;
+}
 
         .btn-reset {
-            background: #e8efeb;
-            color: #47665e;
-            padding: 11px 18px;
-            border-radius: 8px;
-            text-decoration: none;
-        }
+    background: #E6F1FA;
+    color: #244761;
+    padding: 11px 18px;
+    border: 1px solid #d5e4ef;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+       .btn-reset:hover {
+    background: #d4e5f3;
+}
 
         .notifikasi {
             padding: 16px 20px;
@@ -250,29 +288,37 @@
         }
 
         @media(max-width: 900px) {
-            .sidebar {
-                width: 100%;
-                height: auto;
-                position: relative;
-            }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
 
-            .main {
-                margin-left: 0;
-                padding: 20px;
-            }
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
 
-            .cards {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+}
         @media(max-width: 550px) {
             .cards {
                 grid-template-columns: 1fr;
             }
 
+            .main {
+        padding: 15px;
+    }
             .panel {
+                padding: 15px;
                 overflow-x: auto;
+            }
+
+            .header h1 {
+                font-size: 22px;
             }
         }
     </style>
@@ -438,11 +484,17 @@
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
     <script>
-        axios.get('/api/lots', {
-            headers: {
-                'Accept': 'application/json'
-            }
-        })
+        const params = new URLSearchParams(window.location.search);
+
+axios.get('/api/lots', {
+    params: {
+        search: params.get('search') || '',
+        status: params.get('status') || ''
+    },
+    headers: {
+        'Accept': 'application/json'
+    }
+})
         .then(function (response) {
 
             const dataLot = response.data.data;

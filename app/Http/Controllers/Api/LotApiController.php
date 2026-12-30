@@ -9,23 +9,39 @@ use Illuminate\Http\Request;
 
 class LotApiController extends Controller
 {
-    public function index(Request $request)
-    {
-        $lots = Lot::when($request->search, function ($query, $search) {
+    
+public function index(Request $request)
+{
+    $hariIni = now()->toDateString();
+    $batasMendekati = now()->addDays(7)->toDateString();
+
+    $lots = Lot::query()
+        ->when($request->search, function ($query, $search) {
             $query->where(function ($q) use ($search) {
                 $q->where('nama_barang', 'like', "%{$search}%")
                   ->orWhere('kode_lot', 'like', "%{$search}%");
             });
         })
+        ->when($request->status, function ($query, $status) use ($hariIni, $batasMendekati) {
+            if ($status === 'expired') {
+                $query->whereDate('tanggal_kedaluwarsa', '<', $hariIni);
+            } elseif ($status === 'mendekati') {
+                $query->whereDate('tanggal_kedaluwarsa', '>=', $hariIni)
+                      ->whereDate('tanggal_kedaluwarsa', '<=', $batasMendekati);
+            } elseif ($status === 'aman') {
+                $query->whereDate('tanggal_kedaluwarsa', '>', $batasMendekati);
+            }
+        })
         ->orderBy('tanggal_kedaluwarsa', 'asc')
         ->get();
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Data lot berhasil diambil.',
-            'data' => $lots
-        ]);
-    }
+    return response()->json([
+        'success' => true,
+        'message' => 'Data lot berhasil diambil.',
+        'data' => $lots
+    ]);
+}
+
 
     public function store(Request $request)
     {

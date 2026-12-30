@@ -115,6 +115,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 </head>
 
 <body>
@@ -151,13 +152,22 @@
 
         <div class="form-group">
             <label>Tanggal Masuk</label>
-            <input type="date" name="tanggal_masuk" value="{{ old('tanggal_masuk') }}" required>
+            <input type="text" id="tanggal_masuk" name="tanggal_masuk" 
+            value="{{ old('tanggal_masuk') }}" 
+            placeholder="dd/mm/yyyy" required>
         </div>
 
         <div class="form-group">
-            <label>Tanggal Kedaluwarsa</label>
-            <input type="date" name="tanggal_kedaluwarsa" value="{{ old('tanggal_kedaluwarsa') }}" required>
-        </div>
+    <label>Tanggal Kedaluwarsa</label>
+    <input
+        type="text"
+        id="tanggal_kedaluwarsa"
+        name="tanggal_kedaluwarsa"
+        value="{{ old('tanggal_kedaluwarsa') }}"
+        placeholder="dd/mm/yyyy"
+        required
+    >
+</div>
 
         <div class="form-group">
             <label>Jumlah Awal</label>
@@ -189,6 +199,26 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
+
+<script>
+    flatpickr("#tanggal_masuk", {
+        locale: "id",
+        dateFormat: "Y-m-d",
+        altInput: true,
+        altFormat: "d/m/Y",
+        allowInput: true
+    });
+
+    flatpickr("#tanggal_kedaluwarsa", {
+        locale: "id",
+        dateFormat: "Y-m-d",
+        altInput: true,
+        altFormat: "d/m/Y",
+        allowInput: true
+    });
+</script>
 
 <script>
     document.getElementById('form-lot').addEventListener('submit', function(event) {
