@@ -45,7 +45,8 @@
             font-weight: 600;
         }
 
-        .site-nav .nav-link:hover {
+        .site-nav .nav-link:hover,
+        .site-nav .nav-link.active {
             color: var(--palette-blue);
         }
 
@@ -402,25 +403,7 @@
     </style>
 </head>
 <body class="pertanian-page">
-    <nav class="navbar navbar-expand-lg site-nav">
-        <div class="container">
-            <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('beranda.pertanian') }}">
-                <span class="brand-mark">PN</span>
-                <span>Patani</span>
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNav" aria-controls="primaryNav" aria-expanded="false" aria-label="Buka navigasi">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="primaryNav">
-                <div class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
-                    <a class="nav-link" href="#ringkasan">Ringkasan</a>
-                    <a class="nav-link" href="#panduan">Panduan</a>
-                    <a class="nav-link" href="#komoditas">Komoditas</a>
-                    <a class="btn btn-palette ms-lg-2" href="#komoditas">Pantau Stok</a>
-                </div>
-            </div>
-        </div>
-    </nav>
+    @include('navbar')
 
     <main>
         <section class="container" aria-labelledby="hero-title">
@@ -430,7 +413,7 @@
                         <span class="hero-kicker">Pantauan pertanian</span>
                         <h1 class="hero-title" id="hero-title">Panen lebih terpantau, nilai tetap terjaga.</h1>
                         <p class="hero-description mb-4">Kelola stok komoditas, cek masa simpan, dan lihat estimasi nilai panen dalam satu tempat.</p>
-                        <a class="btn btn-palette" href="#komoditas">Lihat data panen <span aria-hidden="true">&rarr;</span></a>
+                        <a class="btn btn-palette" href="{{ route('beranda.pertanian') }}#komoditas">Lihat data panen <span aria-hidden="true">&rarr;</span></a>
                     </div>
                     <div class="col-lg-5 hero-visual" aria-hidden="true">
                         <div class="farm-illustration">
@@ -600,7 +583,7 @@
 
     <footer class="site-footer">
         <div class="container d-flex flex-wrap justify-content-between gap-2">
-            <span class="fw-semibold">Agrova</span>
+            <span class="fw-semibold">Patani</span>
             <span>Pantauan stok panen dan masa simpan komoditas.</span>
         </div>
     </footer>

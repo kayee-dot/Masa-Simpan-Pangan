@@ -5,31 +5,21 @@ use App\Http\Controllers\BerandaPertanianController;
 use App\Http\Controllers\ExpiredController;
 use Illuminate\Support\Facades\Route;
 
-// Halaman utama Patani
-Route::get('/', [BerandaPertanianController::class, 'index'])
-    ->name('beranda.pertanian');
+Route::get('/', [BerandaPertanianController::class, 'index'])->name('beranda.pertanian');
 
-// Fitur Monitoring Expired
-Route::get('/expired', [ExpiredController::class, 'index'])
-    ->name('expired.index');
+Route::get('/stok-barang', fn () => redirect()->to(route('beranda.pertanian').'#komoditas'))
+    ->name('stok.index');
 
-Route::get('/expired/create', [ExpiredController::class, 'create'])
-    ->name('expired.create');
+Route::get('/kontak', fn () => redirect()->route('beranda.pertanian'))
+    ->name('kontak.index');
 
-Route::post('/expired', [ExpiredController::class, 'store'])
-    ->name('expired.store');
+Route::get('/profil-petani', fn () => redirect()->route('beranda.pertanian'))
+    ->name('profil_petani.index');
+
+Route::get('/expired/riwayat/ekspor', [ExpiredController::class, 'eksporRiwayat'])
+    ->name('expired.ekspor');
 
 Route::get('/expired/riwayat', [ExpiredController::class, 'riwayat'])
     ->name('expired.riwayat');
 
-Route::get('/expired/{id}/edit', [ExpiredController::class, 'edit'])
-    ->name('expired.edit');
-
-Route::get('/expired/{id}', [ExpiredController::class, 'show'])
-    ->name('expired.show');
-
-Route::put('/expired/{id}', [ExpiredController::class, 'update'])
-    ->name('expired.update');
-
-Route::delete('/expired/{id}', [ExpiredController::class, 'destroy'])
-    ->name('expired.destroy');
+Route::resource('expired', ExpiredController::class);
