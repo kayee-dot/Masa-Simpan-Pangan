@@ -16,10 +16,12 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Data awal modul Expired milik kelompok
-        $this->call([
-            LotSeeder::class,
-        ]);
+                if (class_exists(LotSeeder::class)) {
+            $this->call([
+                LotSeeder::class,
+            ]);
+        }
+
 
         $hariIni = Carbon::today();
 
