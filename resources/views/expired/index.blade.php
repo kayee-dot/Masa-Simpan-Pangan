@@ -1,61 +1,80 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Patani - Monitoring Expired</title>
+    <link rel="icon" type="image/png" href="{{ asset('laravel-logo.png') }}">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, sans-serif;
         }
 
-        body {
-    background: #E6F1FA;
-    color: #244761;
+   body {
+    background: var(--palette-pale-blue);
+    color: var(--text-color);
 }
 
-        .sidebar {
-    width: 240px;
-    height: 100vh;
-    position: fixed;
-    background: #E6F1FA;
-    padding: 28px 20px;
-    border-right: 1px solid #d5e4ef;
+.pertanian-page {
+    --palette-olive: #B9C255;
+    --palette-pale-blue: #E6F1FA;
+    --palette-blue: #5798D7;
+    --text-color: #244761;
+    min-height: 100vh;
+    color: var(--text-color);
+    background-color: var(--palette-pale-blue);
 }
 
-        .brand {
-    font-size: 21px;
-    font-weight: bold;
-    color: #244761;
-    margin-bottom: 40px;
+.site-nav {
+    padding-block: 1rem;
+    background-color: var(--palette-pale-blue);
 }
 
-        .menu {
-    display: block;
-    padding: 13px 15px;
-    margin-bottom: 9px;
-    text-decoration: none;
-    color: #244761;
-    border-radius: 10px;
-    transition: 0.2s;
+.brand-mark {
+    display: grid;
+    width: 2.4rem;
+    height: 2.4rem;
+    place-items: center;
+    border-radius: 0.8rem;
+    color: var(--text-color);
+    background-color: var(--palette-olive);
+    font-size: 0.9rem;
+    font-weight: 800;
 }
-       .menu:hover {
-    background: #d4e5f3;
-    color: #244761;
+
+.site-nav .navbar-brand {
+    color: var(--text-color);
+    font-size: 1.25rem;
+    letter-spacing: -0.04em;
 }
-        .menu.active {
-    background: #5798D7;
-    color: white;
-    font-weight: bold;
+
+.site-nav .nav-link {
+    color: var(--text-color);
+    font-size: 0.92rem;
+    font-weight: 600;
 }
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link.active {
+    color: var(--palette-blue);
+}
+
+.btn-palette {
+    border: 0;
+    border-radius: 999px;
+    padding: 0.7rem 1.2rem;
+    color: var(--text-color);
+    background-color: var(--palette-olive);
+    font-weight: 700;
+}
+
 
         .main {
-    margin-left: 240px;
     padding: 35px;
     min-height: 100vh;
     background: #E6F1FA;
@@ -85,12 +104,21 @@
         }
 
         .card {
-    background: white;
-    padding: 23px;
+    height: 100%;
+    background-color: #fff;
+    padding: 24px;
+    border: 1px solid rgb(87 152 215 / 12%);
+    border-top: 4px solid #B9C255;
     border-radius: 16px;
-    box-shadow: 0 4px 15px rgba(36, 71, 97, 0.08);
-    border: 1px solid #edf3f8;
+    box-shadow: 0 0.5rem 1.5rem rgb(36 71 97 / 5%);
+    transition: transform 160ms ease, box-shadow 160ms ease;
 }
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.8rem 1.8rem rgb(36 71 97 / 10%);
+}
+
         .card p {
     color: #60788B;
     font-size: 14px;
@@ -287,56 +315,44 @@
             color: #39764c;
         }
 
-        @media(max-width: 900px) {
-    .sidebar {
-        width: 100%;
-        height: auto;
-        position: relative;
+        @media (max-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
     }
 
     .main {
         margin-left: 0;
         padding: 20px;
     }
-
-    .cards {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-    }
 }
-        @media(max-width: 550px) {
-            .cards {
-                grid-template-columns: 1fr;
-            }
 
-            .main {
+@media (max-width: 550px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .main {
         padding: 15px;
     }
-            .panel {
-                padding: 15px;
-                overflow-x: auto;
-            }
 
-            .header h1 {
-                font-size: 22px;
-            }
-        }
+    .panel {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+}
     </style>
 </head>
 
-<body>
+<body class="pertanian-page">
 
-    <aside class="sidebar">
-        <div class="brand">🌿 Patani</div>
+    @include('navbar')
 
-        <a href="#" class="menu">Dashboard</a>
-        <a href="#" class="menu">Stok Barang</a>
-        <a href="#" class="menu active">Expired</a>
-        <a href="#" class="menu">Profil Petani</a>
-        <a href="#" class="menu">Kontak</a>
-    </aside>
-
-    <main class="main">
+    <main class="main container py-4">
 
         <div class="header">
             <h1>Monitoring Masa Simpan Pangan</h1>
@@ -453,7 +469,8 @@
 
             </form>
 
-            <table>
+            <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
 
                 <thead>
                     <tr>
@@ -475,10 +492,12 @@
                 </tbody>
 
             </table>
+</div>
 
         </section>
 
     </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Axios CDN -->
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
