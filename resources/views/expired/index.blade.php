@@ -283,9 +283,9 @@
     transition: 0.2s;
 }
 
-       .btn-reset:hover {
-    background: #d4e5f3;
-}
+<a href="{{ route('dashboard') }}" class="menu">Dashboard</a>
+<a href="{{ route('stok.index') }}" class="menu">Stok Barang</a>
+<a href="{{ route('expired.index') }}" class="menu active">Expired</a>
 
         .notifikasi {
             padding: 16px 20px;
