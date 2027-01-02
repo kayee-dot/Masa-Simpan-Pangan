@@ -145,8 +145,8 @@ let modalEditInstance = null;
 
 async function muatMasterFilter() {
     const [resPangan, resGudang] = await Promise.all([
-        axios.get('/api/pangans'),
-        axios.get('/api/gudangs')
+        axios.get('/api/stok/pangans'),
+        axios.get('/api/stok/gudangs')
     ]);
 
     const daftarPangan = resPangan.data.data;
@@ -175,7 +175,7 @@ async function muatMasterFilter() {
 async function muatDaftarLot() {
     const tbody = document.getElementById('tabelLot');
     try {
-        const res = await axios.get('/api/lots', {
+        const res = await axios.get('/api/stok/lots', {
             params: {
                 cari: document.getElementById('filterCari').value,
                 kategori: document.getElementById('filterKategori').value,
@@ -239,7 +239,7 @@ function bukaModalEdit(id) {
 async function hapusLot(id, kodeLot) {
     if (!confirm(`Yakin ingin menghapus lot ${kodeLot}?`)) return;
     try {
-        const res = await axios.delete(`/api/lots/${id}`);
+        const res = await axios.delete(`/api/stok/lots/${id}`);
         PATANI.tampilkanPesan(res.data.message, 'success');
         muatDaftarLot();
     } catch (err) {
@@ -265,7 +265,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             e.preventDefault();
             const id = document.getElementById('editLotId').value;
             try {
-                const res = await axios.put(`/api/lots/${id}`, {
+                const res = await axios.put(`/api/stok/lots/${id}`, {
                     kode_lot: document.getElementById('editKodeLot').value,
                     pangan_id: document.getElementById('editPanganId').value,
                     gudang_id: document.getElementById('editGudangId').value,
