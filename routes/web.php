@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BerandaPertanianController;
 use App\Http\Controllers\ExpiredController;
+use App\Http\Controllers\ProfilPetaniController;
 use Illuminate\Support\Facades\Route;
 
 // Beranda utama milik kelompok (tetap utuh)
