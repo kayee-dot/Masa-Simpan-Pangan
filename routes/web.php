@@ -16,7 +16,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middl
 
 // Halaman terproteksi login (Petugas & Pimpinan)
 Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', fn () => view('dashboard'))->name('dashboard');
+    Route::get('/dashboard', fn () => redirect()->route('stok.index'))->name('dashboard');
 
     // Modul Stok Barang (6 objek klik / sub-menu)
     Route::prefix('stok-barang')->name('stok.')->group(function () {
