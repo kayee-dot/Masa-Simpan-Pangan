@@ -92,7 +92,7 @@ async function muatRekap() {
     const batas = document.getElementById('filterBatas').value || 7;
 
     try {
-        const res = await axios.get('/api/rekap', {
+        const res = await axios.get('/api/stok/rekap', {
             params: { bulan, batas_peringatan_hari: batas }
         });
 
