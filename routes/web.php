@@ -33,8 +33,15 @@ Route::middleware('auth')->group(function () {
 Route::get('/kontak', fn () => redirect()->route('beranda.pertanian'))
     ->name('kontak.index');
 
-Route::get('/profil-petani', fn () => redirect()->route('beranda.pertanian'))
-    ->name('profil_petani.index');
+Route::prefix('profil-petani')->name('profil_petani.')->group(function () {
+    Route::get('/', [ProfilPetaniController::class, 'index'])->name('index');
+    Route::get('/tambah', [ProfilPetaniController::class, 'create'])->name('tambah');
+    Route::post('/', [ProfilPetaniController::class, 'store'])->name('simpan');
+    Route::get('/{id}', [ProfilPetaniController::class, 'show'])->name('detail');
+    Route::get('/{id}/edit', [ProfilPetaniController::class, 'edit'])->name('edit');
+    Route::put('/{id}', [ProfilPetaniController::class, 'update'])->name('update');
+    Route::delete('/{id}', [ProfilPetaniController::class, 'destroy'])->name('hapus');
+});
 
 // Modul Monitoring Expired milik kelompok (tetap utuh)
 Route::get('/expired/riwayat/ekspor', [ExpiredController::class, 'eksporRiwayat'])
