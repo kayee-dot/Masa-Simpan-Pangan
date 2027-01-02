@@ -89,8 +89,8 @@
 async function muatDataKeluar() {
     try {
         const [resLots, resRiwayat] = await Promise.all([
-            axios.get('/api/lots', { params: { tersedia: true } }),
-            axios.get('/api/pengeluaran-lot')
+            axios.get('/api/stok/lots', { params: { tersedia: true } }),
+            axios.get('/api/stok/pengeluaran-lot')
         ]);
 
         const lots = resLots.data.data;
@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('formKeluar').addEventListener('submit', async (e) => {
         e.preventDefault();
         try {
-            const res = await axios.post('/api/pengeluaran-lot', {
+            const res = await axios.post('/api/stok/pengeluaran-lot', {
                 lot_id: document.getElementById('lot_id').value,
                 tanggal_keluar: document.getElementById('tanggal_keluar').value,
                 jumlah_keluar: document.getElementById('jumlah_keluar').value,
