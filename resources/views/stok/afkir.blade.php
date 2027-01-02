@@ -67,8 +67,8 @@
 async function muatDataAfkir() {
     try {
         const [resLots, resRiwayat] = await Promise.all([
-            axios.get('/api/lots', { params: { tersedia: true } }),
-            axios.get('/api/afkir-lot')
+            axios.get('/api/stok/lots', { params: { tersedia: true } }),
+            axios.get('/api/stok/afkir-lot')
         ]);
 
         const lots = resLots.data.data;
@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('formAfkir').addEventListener('submit', async (e) => {
         e.preventDefault();
         try {
-            const res = await axios.post('/api/afkir-lot', {
+            const res = await axios.post('/api/stok/afkir-lot', {
                 lot_id: document.getElementById('lot_id').value,
                 tanggal_afkir: document.getElementById('tanggal_afkir').value,
                 jumlah_afkir: document.getElementById('jumlah_afkir').value,
