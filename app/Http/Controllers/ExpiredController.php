@@ -206,39 +206,40 @@ public function eksporRiwayat()
 
     $namaFile = 'riwayat-lot-' . date('Y-m-d') . '.csv';
 
-    $headers = [
-        'Content-Type' => 'text/csv; charset=UTF-8',
-        'Content-Disposition' => 'attachment; filename="' . $namaFile . '"',
-    ];
+    return response()->streamDownload(function () use ($riwayat) {
 
-    $callback = function () use ($riwayat) {
         $file = fopen('php://output', 'w');
 
-        // Agar karakter khusus terbaca dengan baik di Excel
+        // Mendukung karakter UTF-8 di Microsoft Excel
         fwrite($file, "\xEF\xBB\xBF");
 
+        // Header tabel
         fputcsv($file, [
+            'No',
             'Kode Lot',
             'Nama Barang',
             'Aktivitas',
             'Keterangan',
-            'Waktu'
-        ], ';');
+            'Tanggal dan Waktu'
+        ], ';', '"', '');
 
-        foreach ($riwayat as $item) {
+        // Isi data riwayat
+        foreach ($riwayat as $index => $item) {
             fputcsv($file, [
-                $item->kode_lot,
+                $index + 1,
+                $item->kode_lot ?? '-',
                 $item->nama_barang,
                 $item->aktivitas,
-                $item->keterangan,
-                $item->created_at->format('d-m-Y H:i')
-            ], ';');
+                $item->keterangan ?? '-',
+                $item->created_at->format('d/m/Y H:i')
+            ], ';', '"', '');
         }
 
         fclose($file);
-    };
 
-    return response()->stream($callback, 200, $headers);
+    }, $namaFile, [
+        'Content-Type' => 'text/csv; charset=UTF-8',
+    ]);
 }
 }
 

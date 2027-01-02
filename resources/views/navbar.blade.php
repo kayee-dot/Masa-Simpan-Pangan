@@ -9,7 +9,7 @@
         </button>
         <div class="collapse navbar-collapse" id="primaryNav">
             <div class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-                <a class="nav-link {{ request()->routeIs('beranda.pertanian') ? 'active fw-bold' : '' }}" href="{{ route('beranda.pertanian') }}">Beranda</a>
+                <a class="nav-link {{ request()->routeIs('beranda.pertanian') ? 'active' : '' }}" href="{{ route('beranda.pertanian') }}">Beranda</a>
                 <a class="nav-link {{ request()->routeIs('stok.*') ? 'active fw-bold' : '' }}" href="{{ route('stok.index') }}">Stok_barang</a>
                 <a class="nav-link {{ request()->routeIs('kontak.*') ? 'active fw-bold' : '' }}" href="{{ route('kontak.index') }}">Kontak</a>
                 <a class="nav-link {{ request()->routeIs('expired.*') ? 'active fw-bold' : '' }}" href="{{ route('expired.index') }}">Expired</a>
