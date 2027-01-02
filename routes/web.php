@@ -30,8 +30,7 @@ Route::middleware('auth')->group(function () {
     });
 });
 
-// Route placeholder milik kelompok (tetap utuh)
-Route::get('/kontak', fn () => redirect()->route('beranda.pertanian'))
+Route::get('/kontak', fn () => view('kontak.index'))
     ->name('kontak.index');
 
 Route::prefix('profil-petani')->name('profil_petani.')->group(function () {

@@ -29,25 +29,6 @@
             min-height: 100vh;
         }
 
-        /* Navbar Patani */
-        .navbar-patani {
-            background-color: var(--patani-iced-denim);
-            box-shadow: 0 2px 10px rgba(30, 41, 59, 0.12);
-        }
-
-        .navbar-patani .navbar-brand,
-        .navbar-patani .nav-link,
-        .navbar-patani .navbar-text {
-            color: var(--patani-putih);
-        }
-
-        .navbar-patani .nav-link.active,
-        .navbar-patani .nav-link:hover {
-            background-color: rgba(255, 255, 255, 0.18);
-            border-radius: 0.5rem;
-            color: var(--patani-putih);
-        }
-
         /* Heading & kartu */
         .judul-patani {
             color: var(--patani-iced-denim);
@@ -138,58 +119,11 @@
             font-weight: 600;
         }
 
-        .badge-role {
-            background-color: var(--patani-pistachio);
-            color: var(--patani-teks-gelap);
-            font-weight: 600;
-        }
     </style>
     @stack('styles')
 </head>
-<body>
-    <nav class="navbar navbar-expand-lg navbar-patani sticky-top">
-        <div class="container">
-            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{{ route('dashboard') }}">
-                <i class="bi bi-flower1"></i>
-                <span>Patani</span>
-            </a>
-            <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#menuPatani">
-                <i class="bi bi-list fs-2"></i>
-            </button>
-
-            <div class="collapse navbar-collapse" id="menuPatani">
-                <ul class="navbar-nav me-auto gap-1 mt-2 mt-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link px-3 {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">
-                            <i class="bi bi-house-door me-1"></i>Beranda
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link px-3 {{ request()->routeIs('stok.*') ? 'active' : '' }}" href="{{ route('stok.index') }}">
-                            <i class="bi bi-box-seam me-1"></i>Stok Barang
-                        </a>
-                    </li>
-                </ul>
-
-                @auth
-                <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
-                    <span class="navbar-text small d-none d-md-inline">
-                        {{ auth()->user()->name }}
-                    </span>
-                    <span class="badge badge-role text-uppercase">
-                        {{ auth()->user()->role }}
-                    </span>
-                    <form action="{{ route('logout') }}" method="POST" class="d-inline">
-                        @csrf
-                        <button type="submit" class="btn btn-sm btn-light fw-semibold">
-                            <i class="bi bi-box-arrow-right me-1"></i>Keluar
-                        </button>
-                    </form>
-                </div>
-                @endauth
-            </div>
-        </div>
-    </nav>
+<body class="app-with-sidebar">
+    @include('navbar')
 
     <main class="container py-4">
         <div id="areaPesanGlobal"></div>

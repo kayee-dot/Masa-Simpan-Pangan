@@ -38,6 +38,6 @@ class BerandaPertanianController extends Controller
             'nilai_estimasi'  => KomoditasPertanian::selectRaw('COALESCE(SUM(stok_kg * harga_per_kg), 0) AS total')->value('total'),
         ];
 
-        return view('beranda', compact('ringkasan', 'komoditas'));
+        return view('beranda.beranda', compact('ringkasan', 'komoditas'));
     }
 }

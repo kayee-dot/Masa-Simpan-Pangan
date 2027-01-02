@@ -11,43 +11,58 @@
             --palette-pale-blue: #E6F1FA;
             --palette-blue: #5798D7;
             --text-color: #244761;
+            margin: 0;
             min-height: 100vh;
             color: var(--text-color);
             background-color: var(--palette-pale-blue);
         }
 
-        .site-nav {
-            padding-block: 1rem;
-            background-color: var(--palette-pale-blue);
-        }
+        @media (min-width: 992px) {
+            .pertanian-page {
+                padding: 0;
+            }
 
-        .brand-mark {
-            display: grid;
-            width: 2.4rem;
-            height: 2.4rem;
-            place-items: center;
-            border-radius: 0.8rem;
-            color: var(--text-color);
-            background-color: var(--palette-olive);
-            font-size: 0.9rem;
-            font-weight: 800;
-        }
+            .pertanian-shell {
+                display: grid;
+                width: 100%;
+                min-height: 100vh;
+                grid-template-columns: var(--patani-sidebar-width) minmax(0, 1fr);
+                background-color: #fff;
+            }
 
-        .site-nav .navbar-brand {
-            color: var(--text-color);
-            font-size: 1.25rem;
-            letter-spacing: -0.04em;
-        }
+            .pertanian-content {
+                display: flex;
+                min-width: 0;
+                min-height: 100vh;
+                flex-direction: column;
+                background-color: #fff;
+            }
 
-        .site-nav .nav-link {
-            color: var(--text-color);
-            font-size: 0.92rem;
-            font-weight: 600;
-        }
+            .pertanian-content main {
+                flex: 1;
+                padding-block: clamp(1rem, 2.5vw, 2rem);
+            }
 
-        .site-nav .nav-link:hover,
-        .site-nav .nav-link.active {
-            color: var(--palette-blue);
+            .pertanian-content .hero-banner {
+                padding: clamp(1.25rem, 2.4vw, 2.5rem);
+            }
+
+            .pertanian-content .hero-title {
+                font-size: clamp(2rem, 3.2vw, 3.2rem);
+            }
+
+            .pertanian-content .hero-visual {
+                min-height: 16rem;
+            }
+
+            .pertanian-content .site-footer {
+                flex-shrink: 0;
+                border-top: 1px solid rgb(87 152 215 / 12%);
+            }
+
+            .pertanian-content .section-block {
+                padding-block: clamp(2.5rem, 4vw, 3.5rem);
+            }
         }
 
         .btn-palette {
@@ -403,9 +418,11 @@
     </style>
 </head>
 <body class="pertanian-page">
-    @include('navbar')
+    <div class="pertanian-shell">
+        @include('navbar')
 
-    <main>
+        <div class="pertanian-content">
+        <main>
         <section class="container" aria-labelledby="hero-title">
             <div class="hero-banner">
                 <div class="row align-items-center g-4">
@@ -579,14 +596,16 @@
                 @endif
             </div>
         </section>
-    </main>
+        </main>
 
-    <footer class="site-footer">
-        <div class="container d-flex flex-wrap justify-content-between gap-2">
-            <span class="fw-semibold">Patani</span>
-            <span>Pantauan stok panen dan masa simpan komoditas.</span>
+        <footer class="site-footer">
+            <div class="container d-flex flex-wrap justify-content-between gap-2">
+                <span class="fw-semibold">Patani</span>
+                <span>Pantauan stok panen dan masa simpan komoditas.</span>
+            </div>
+        </footer>
         </div>
-    </footer>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>

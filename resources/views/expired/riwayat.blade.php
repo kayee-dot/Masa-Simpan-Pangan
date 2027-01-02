@@ -114,7 +114,8 @@
     </style>
 </head>
 
-<body>
+<body class="app-with-sidebar">
+    @include('navbar')
 
 <div class="container">
 

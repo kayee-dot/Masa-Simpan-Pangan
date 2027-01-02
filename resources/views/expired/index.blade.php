@@ -30,40 +30,6 @@
     background-color: var(--palette-pale-blue);
 }
 
-.site-nav {
-    padding-block: 1rem;
-    background-color: var(--palette-pale-blue);
-}
-
-.brand-mark {
-    display: grid;
-    width: 2.4rem;
-    height: 2.4rem;
-    place-items: center;
-    border-radius: 0.8rem;
-    color: var(--text-color);
-    background-color: var(--palette-olive);
-    font-size: 0.9rem;
-    font-weight: 800;
-}
-
-.site-nav .navbar-brand {
-    color: var(--text-color);
-    font-size: 1.25rem;
-    letter-spacing: -0.04em;
-}
-
-.site-nav .nav-link {
-    color: var(--text-color);
-    font-size: 0.92rem;
-    font-weight: 600;
-}
-
-.site-nav .nav-link:hover,
-.site-nav .nav-link.active {
-    color: var(--palette-blue);
-}
-
 .btn-palette {
     border: 0;
     border-radius: 999px;
@@ -348,7 +314,7 @@
     </style>
 </head>
 
-<body class="pertanian-page">
+<body class="pertanian-page app-with-sidebar">
 
     @include('navbar')
 
