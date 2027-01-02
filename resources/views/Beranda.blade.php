@@ -413,7 +413,10 @@
                         <span class="hero-kicker">Pantauan pertanian</span>
                         <h1 class="hero-title" id="hero-title">Panen lebih terpantau, nilai tetap terjaga.</h1>
                         <p class="hero-description mb-4">Kelola stok komoditas, cek masa simpan, dan lihat estimasi nilai panen dalam satu tempat.</p>
-                        <a class="btn btn-palette" href="{{ route('beranda.pertanian') }}#komoditas">Lihat data panen <span aria-hidden="true">&rarr;</span></a>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a class="btn btn-palette" href="{{ route('beranda.pertanian') }}#komoditas">Lihat data panen <span aria-hidden="true">&rarr;</span></a>
+                            <a class="btn btn-light rounded-pill px-3 py-2 fw-bold" href="{{ route('kontak.index') }}">Hubungi kami</a>
+                        </div>
                     </div>
                     <div class="col-lg-5 hero-visual" aria-hidden="true">
                         <div class="farm-illustration">
