@@ -78,8 +78,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     try {
         const [resPangan, resGudang] = await Promise.all([
-            axios.get('/api/pangans'),
-            axios.get('/api/gudangs')
+            axios.get('/api/stok/pangans'),
+            axios.get('/api/stok/gudangs')
         ]);
 
         document.getElementById('pangan_id').innerHTML =
@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 catatan: document.getElementById('catatan').value,
             };
 
-            const res = await axios.post('/api/lots', payload);
+            const res = await axios.post('/api/stok/lots', payload);
             PATANI.tampilkanPesan(
                 `${res.data.message} Kode Lot: <strong>${res.data.data.kode_lot}</strong> (stok tersisa: ${res.data.data.stok_tersisa}).`,
                 'success'
