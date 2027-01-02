@@ -10,7 +10,7 @@ Route::get('/', [BerandaPertanianController::class, 'index'])->name('beranda.per
 Route::get('/stok-barang', fn () => redirect()->to(route('beranda.pertanian').'#komoditas'))
     ->name('stok.index');
 
-Route::get('/kontak', fn () => redirect()->route('beranda.pertanian'))
+Route::get('/kontak', fn () => view('kontak'))
     ->name('kontak.index');
 
 Route::get('/profil-petani', fn () => redirect()->route('beranda.pertanian'))
