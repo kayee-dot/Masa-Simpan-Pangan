@@ -98,7 +98,7 @@ function buatTabelKelompok(daftar) {
 async function muatDetektor() {
     const batasHari = document.getElementById('batasHari').value || 7;
     try {
-        const res = await axios.get('/api/detektor-busuk', {
+        const res = await axios.get('/api/stok/detektor-busuk', {
             params: { batas_peringatan_hari: batasHari }
         });
 
