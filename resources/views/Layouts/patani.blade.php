@@ -146,7 +146,7 @@
 
         window.PATANI = {
             peran: @json(auth()->user()->role ?? ''),
-            adalahPetugas: @json(auth()->check() && auth()->user()->adalahPetugas()),
+            adalahPetugas: @json(auth()->check() && auth()->user()->isPetugas()),
 
             tampilkanPesan(pesan, tipe = 'success', targetId = 'areaPesanGlobal') {
                 const wadah = document.getElementById(targetId);
